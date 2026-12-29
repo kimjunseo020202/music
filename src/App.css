@@ -1,0 +1,531 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Pretendard', 'Malgun Gothic', sans-serif;
+  color: #fff;
+}
+
+.app {
+  min-height: 100vh;
+  padding-bottom: 96px;
+  background: #fdf8f4;
+  color: #333;
+}
+
+/* 상단 색상 영역: 기분에 따라 배경색이 바뀝니다 */
+.hero {
+  padding: 24px 16px 40px;
+  color: #fff;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+  transition: background 0.6s ease;
+}
+
+.hero-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+/* 공통 메뉴 항목 (상단·하단 모두 사용) */
+.top-menu {
+  display: flex;
+  gap: 8px;
+}
+
+.bottom-menu {
+  display: none;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: transparent;
+  color: #fff;
+}
+
+.nav-item.active {
+  background: #fff;
+  color: #f76707;
+  font-weight: 700;
+}
+
+.nav-icon {
+  font-size: 1rem;
+}
+
+/* 햄버거 메뉴 (상단 오른쪽) */
+.hamburger-wrap {
+  position: relative;
+}
+
+.hamburger {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.25);
+  color: #fff;
+  font-size: 1.3rem;
+}
+
+.menu-dropdown {
+  position: absolute;
+  top: 48px;
+  right: 0;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 160px;
+  padding: 8px;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+}
+
+.menu-dropdown .nav-item {
+  color: #333;
+  justify-content: flex-start;
+}
+
+.menu-dropdown .nav-item.active {
+  background: #fff4e6;
+  color: #f76707;
+}
+
+.settings {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.settings-label {
+  margin: 16px 0 8px;
+  font-size: 1rem;
+}
+
+/* 테마 선택 버튼 */
+.theme-options {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.theme-option {
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: #eee;
+  color: #555;
+}
+
+.theme-option.active {
+  background: #f0701a;
+  color: #fff;
+}
+
+/* 다크 모드: 바탕과 카드 색만 바꿉니다 */
+[data-theme='dark'] .app {
+  background: #1a1a1f;
+  color: #eee;
+}
+
+[data-theme='dark'] .now-card,
+[data-theme='dark'] .card,
+[data-theme='dark'] .bottom-menu,
+[data-theme='dark'] .menu-dropdown {
+  background: #2a2a31;
+  color: #eee;
+}
+
+[data-theme='dark'] .now-icon,
+[data-theme='dark'] .mood-icon {
+  background: #3a3a44;
+}
+
+[data-theme='dark'] .now-text span,
+[data-theme='dark'] .now-text small,
+[data-theme='dark'] .mood {
+  color: #aaa;
+}
+
+[data-theme='dark'] .mood:hover {
+  background: #33333c;
+}
+
+[data-theme='dark'] .mood.active,
+[data-theme='dark'] .menu-dropdown .nav-item,
+[data-theme='dark'] .bottom-menu .nav-item {
+  color: #ddd;
+}
+
+[data-theme='dark'] .menu-dropdown .nav-item.active {
+  background: #3a3a44;
+  color: #ff9f43;
+}
+
+[data-theme='dark'] .mood.active {
+  background: #3a3a44;
+}
+
+[data-theme='dark'] .tab {
+  background: #3a3a44;
+  color: #ccc;
+}
+
+[data-theme='dark'] .theme-option {
+  background: #3a3a44;
+  color: #ccc;
+}
+
+[data-theme='dark'] .card .info h3,
+[data-theme='dark'] .card .info p {
+  color: #eee;
+}
+
+[data-theme='dark'] .card .info .album {
+  color: #aaa;
+}
+
+[data-theme='dark'] .fav {
+  color: #555;
+}
+
+/* 화면이 좁으면 상단 메뉴를 숨기고 하단 메뉴를 보입니다 */
+@media (max-width: 700px) {
+  .top-menu {
+    display: none;
+  }
+
+  .bottom-menu {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 20;
+    display: flex;
+    justify-content: space-around;
+    padding: 8px 0;
+    background: #fff;
+    box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.08);
+  }
+
+  .bottom-menu .nav-item {
+    flex-direction: column;
+    gap: 2px;
+    padding: 4px 8px;
+    color: #888;
+    font-size: 0.75rem;
+  }
+
+  .bottom-menu .nav-item.active {
+    background: transparent;
+    color: #f76707;
+  }
+}
+
+.hero-sub {
+  margin: 28px 0 4px;
+  opacity: 0.9;
+}
+
+.hero-title {
+  margin: 0 0 24px;
+  font-size: 1.8rem;
+}
+
+.now-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 18px;
+  border-radius: 16px;
+  background: #fff;
+  color: #333;
+  text-shadow: none;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+}
+
+.now-icon {
+  width: 52px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #fff1e6;
+  font-size: 1.8rem;
+}
+
+.now-text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.now-text span {
+  font-size: 0.8rem;
+  color: #888;
+}
+
+.now-text strong {
+  font-size: 1.2rem;
+  color: #f0701a;
+}
+
+.now-text small {
+  color: #999;
+}
+
+.refresh {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #ffc53d;
+  color: #fff;
+  font-size: 1.3rem;
+}
+
+.section-title {
+  max-width: 1100px;
+  margin: 24px auto 12px;
+  font-size: 1.1rem;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+  border: none;
+  color: #fff;
+}
+
+.moods {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 10px;
+  max-width: 1100px;
+  margin: 16px auto 8px;
+  padding: 0 16px;
+}
+
+.mood {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 6px;
+  border-radius: 14px;
+  background: transparent;
+  color: #888;
+  transition: background 0.15s ease;
+}
+
+.mood:hover {
+  background: #fff1e6;
+}
+
+.mood-icon {
+  width: 56px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #f1f1f1;
+  font-size: 1.8rem;
+}
+
+.mood.active {
+  background: #fff4e6;
+  color: #333;
+  font-weight: 700;
+}
+
+.tab,
+.play,
+.retry {
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: #ff9f43;
+  color: #fff;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.play:hover,
+.retry:hover {
+  transform: translateY(-2px);
+}
+
+.tab {
+  background: #eee;
+  color: #555;
+}
+
+.tab.active {
+  background: #f0701a;
+  color: #fff;
+}
+
+.tabs,
+.status {
+  text-align: center;
+}
+
+.tabs {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin: 8px 0 16px;
+}
+
+@media (max-width: 700px) {
+  .moods {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.status {
+  opacity: 0.9;
+}
+
+.status.error {
+  color: #d9534f;
+  font-weight: bold;
+}
+
+.status.error .retry {
+  margin-top: 8px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  padding: 14px;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+}
+
+.card img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.info {
+  flex: 1;
+  margin: 12px 0;
+}
+
+.info h3 {
+  margin: 0 0 6px;
+  font-size: 1.05rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.info p {
+  margin: 2px 0;
+  font-size: 0.9rem;
+  opacity: 0.9;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.info .album {
+  opacity: 0.7;
+  font-size: 0.8rem;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.fav {
+  font-size: 1.5rem;
+  background: none;
+  color: #ccc;
+  line-height: 1;
+}
+
+.fav.active {
+  color: #ffd166;
+}
+
+/* 하단 플레이어 바 */
+.player {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  background: rgba(0, 0, 0, 0.75);
+  color: #fff;
+  backdrop-filter: blur(8px);
+}
+
+.player-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  max-width: 30%;
+}
+
+.player-info strong,
+.player-info span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.player-info span {
+  font-size: 0.8rem;
+  opacity: 0.8;
+}
+
+.progress {
+  flex: 1;
+  height: 6px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.3);
+  overflow: hidden;
+}
+
+.progress-bar {
+  height: 100%;
+  background: #ffd166;
+  transition: width 0.2s linear;
+}
